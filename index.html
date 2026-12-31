@@ -7,94 +7,144 @@
 <meta name="description" content="Portafolio de Juan Villada: un pipeline con 2 millones de contratos públicos, un sistema de trading y una plataforma de pedidos.">
 <meta property="og:title" content="Juan Villada, ingeniería de datos">
 <meta property="og:description" content="Tres proyectos que puedes abrir y probar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233d2b78'/%3E%3Crect x='6' y='13' width='17' height='6' fill='%23ffa24d'/%3E%3Crect x='24' y='13' width='3' height='6' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#2a1766">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232a1766'/%3E%3Cg fill='%23c9b8ff'%3E%3Crect x='5' y='21' width='5' height='6'/%3E%3Crect x='19' y='24' width='5' height='3'/%3E%3C/g%3E%3Crect x='12' y='5' width='5' height='22' fill='%23ff9340'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..750&display=swap">
 <style>
 :root {
   color-scheme: light;
-  --tinta: #211a35; --papel: #fff;
-  --morado: #3d2b78; --lila: #d5c9f7; --error: #ffa24d;
-  --verde: #d3ecdc; --verde-tinta: #0d4230;
-  --naranja: #ffdcc0; --naranja-tinta: #622605;
+  --morado: #2a1766; --lila: #c9b8ff; --lila-claro: #ebe5ff;
+  --naranja: #ff9340; --menta: #a6ebc6; --tinta: #1d1240;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 18px/1.55 Archivo, system-ui, "Segoe UI", sans-serif; }
-h1, h2, h3, p, ul, dl { margin: 0; }
-h1, h2 { font-stretch: 116%; font-weight: 650; text-wrap: balance; }
-h1 { font-size: clamp(36px, 6vw, 72px); line-height: 1.03; letter-spacing: -.025em; max-width: 15ch; }
-h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.018em; }
-h3 { font-size: 18px; font-weight: 650; line-height: 1.3; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 400 18px/1.55 Archivo, system-ui, "Segoe UI", sans-serif; }
+h1, h2, h3, p, ol, figure { margin: 0; }
+h1, h2 { font-stretch: 122%; font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(35px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -.03em; }
+h2 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.028em; }
+h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 img { display: block; width: 100%; height: auto; }
-.ancho { width: min(1160px, 100% - 40px); margin-inline: auto; }
+button { font: inherit; color: inherit; }
+.ancho { width: min(1200px, 100% - 48px); margin-inline: auto; }
 
-.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; padding-block: 22px; font-size: 17px; }
-.cabecera strong { font-weight: 650; }
-.cabecera nav { display: flex; gap: 24px; }
+/* Portada */
+.portada { position: relative; background: var(--morado); color: #fff; min-height: clamp(720px, 100svh, 860px); display: flex; flex-direction: column; overflow: hidden; }
+.cabecera { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding-block: 24px; }
+.cabecera strong { font-weight: 700; }
+.cabecera nav { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.cabecera a { text-decoration: none; }
+.cabecera a:hover { text-decoration: underline; }
+.cuerpo { position: relative; flex: 1; }
+.saludo { position: relative; z-index: 1; width: 47%; padding-top: clamp(24px, 5vh, 56px); pointer-events: none; }
+.saludo p { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; margin-top: 22px; max-width: 34ch; color: #e6deff; }
+.puntos { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.torre { position: absolute; left: calc(54.2% + 20px); top: clamp(24px, 5vh, 56px); max-width: 25ch; font-size: 17px; line-height: 1.45; color: #e6deff; pointer-events: none; }
+.torre strong { display: block; white-space: nowrap; font-size: 30px; font-stretch: 115%; line-height: 1.15; letter-spacing: -.02em; color: var(--naranja); }
+.pie { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 32px; padding-block: 14px 22px; font-size: 16px; color: #d6caff; }
+.pie output { color: #fff; font-variant-numeric: tabular-nums; }
 
-.inicio { padding-block: clamp(48px, 9vw, 112px) clamp(56px, 8vw, 96px); }
-.inicio p { font-size: clamp(19px, 2vw, 23px); line-height: 1.45; max-width: 44ch; margin-top: 28px; }
+/* Proyectos */
+.proyecto { padding-block: clamp(64px, 9vw, 120px); overflow: hidden; }
+.intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px clamp(32px, 6vw, 88px); align-items: end; }
+.intro p { font-size: 19px; max-width: 48ch; }
+.enlaces { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 24px; }
+.boton { font-weight: 650; text-decoration: none; border: 0; cursor: pointer; padding: 13px 22px; border-radius: 6px; background: var(--fondo-boton, var(--morado)); color: var(--texto-boton, #fff); }
+.boton:hover { filter: brightness(1.12); }
+.nota { font-size: 16px; }
 
-.banda { padding-block: clamp(56px, 8vw, 104px); }
-.banda .resumen { max-width: 58ch; margin-top: 16px; }
-.enlaces { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 32px; }
-.boton { font: inherit; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; padding: 12px 20px; border-radius: 4px; }
-.aviso { font-size: 15px; margin-top: 16px; max-width: 52ch; }
+.pantalla { border-radius: 10px; overflow: hidden; }
+.pantalla img[hidden] { display: none; }
+.vistas { display: grid; gap: 6px; }
+.vistas button { text-align: left; background: none; border: 0; border-radius: 8px; padding: 14px 18px; cursor: pointer; line-height: 1.4; }
+.vistas button strong { display: block; font-weight: 700; font-size: 19px; }
+.vistas button:hover { background: var(--sobre); }
+.vistas button[aria-selected=true] { background: var(--activa); color: var(--sobre-activa); }
 
-.contratos { background: var(--morado); color: #fff; }
-.contratos .boton { background: #fff; color: var(--morado); }
-.contratos .boton:hover { background: var(--lila); }
-.escala { margin-block: clamp(40px, 6vw, 64px); }
-.total { font-stretch: 116%; font-weight: 650; font-size: clamp(40px, 8vw, 100px); line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-.lectura { margin-top: 12px; min-height: 3.1em; max-width: 58ch; }
-.barra { display: flex; gap: 3px; height: clamp(56px, 8vw, 88px); margin-block: 20px 14px; }
+.contratos { background: var(--lila-claro); --activa: var(--morado); --sobre-activa: #fff; --sobre: #d9cfff; }
+.contratos .visor { margin-top: clamp(36px, 5vw, 60px); display: grid; gap: 16px; }
+.contratos .vistas { grid-template-columns: repeat(3, 1fr); }
+.contratos .pantalla { background: #f9f9f9; }
+
+.escala { background: var(--morado); color: #fff; border-radius: 10px; margin-top: 16px; padding: clamp(24px, 4vw, 52px); }
+.escala .arriba { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px 48px; align-items: end; }
+.total { font-stretch: 122%; font-weight: 700; font-size: clamp(34px, 6vw, 80px); line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lectura { min-height: 4.7em; }
+.barra { display: flex; gap: 3px; height: clamp(52px, 6vw, 76px); margin-block: 24px 18px; }
 .barra div { transition: flex-basis .9s cubic-bezier(.6, 0, .2, 1), opacity .5s; }
-.malos { flex: 0 1 86.12%; background: var(--error); }
+.malos { flex: 0 1 86.12%; background: var(--naranja); }
 .buenos { flex: 0 0 13.88%; background: var(--lila); }
 .depurada .malos { flex-basis: 0; opacity: 0; }
-.clave { display: flex; flex-wrap: wrap; gap: 6px 28px; list-style: none; padding: 0; margin-bottom: 28px; font-size: 16px; }
+.abajo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; }
+.clave { display: flex; flex-wrap: wrap; gap: 4px 28px; list-style: none; padding: 0; margin: 0; font-size: 16px; }
 .clave i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px; }
-.escala .boton { background: var(--error); color: #3a1c00; }
-.escala .boton:hover { background: #ffb671; }
-.logros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 40px; }
-.logros p { margin-top: 6px; color: #e9e3fb; font-size: 17px; }
+.escala .boton { --fondo-boton: var(--naranja); --texto-boton: #351600; }
 
-.pareja { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-.captura img { aspect-ratio: 794 / 505; object-fit: cover; object-position: left; }
-.pareja ul { padding-left: 1.1em; margin-top: 22px; display: grid; gap: 8px; max-width: 54ch; }
-.axiom { background: var(--verde); color: var(--verde-tinta); }
-.axiom .boton { background: var(--verde-tinta); color: #fff; }
-.orderflow { background: var(--naranja); color: var(--naranja-tinta); }
-.orderflow .boton { background: var(--naranja-tinta); color: #fff; }
-.orderflow .captura { order: -1; }
+.pasos { list-style: none; counter-reset: paso; padding: 0; margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 36px; }
+.pasos li { counter-increment: paso; }
+.pasos h3::before { content: counter(paso) ". "; }
+.pasos p { margin-top: 6px; font-size: 17px; }
+.contratos .nota { margin-top: 36px; }
+.intro .nota { font-size: 16px; margin-top: 16px; }
 
-.tabla { overflow-x: auto; margin-top: 32px; }
-table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 17px; }
-th, td { text-align: left; vertical-align: top; padding: 14px 24px 14px 0; border-bottom: 1px solid #d9d5e3; }
+.axiom { background: var(--menta); color: #06301f; --activa: #06301f; --sobre-activa: #fff; --sobre: #8bdcb1; --fondo-boton: #06301f; }
+.axiom .visor { margin-top: clamp(36px, 5vw, 60px); margin-left: max(24px, calc((100% - 1200px) / 2)); display: grid; grid-template-columns: minmax(250px, 320px) 1fr; gap: clamp(24px, 3vw, 48px); align-items: center; }
+.axiom .pantalla { border-radius: 10px 0 0 10px; background: #02040f; }
+.axiom .vistas { margin-left: -18px; }
+
+.orderflow { background: var(--naranja); color: #351600; --fondo-boton: #351600; padding-bottom: 0; }
+.pedido { list-style: none; padding: 0; margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 5vw, 72px); counter-reset: paso; align-items: end; }
+.pedido li { counter-increment: paso; }
+.pedido h3::before { content: counter(paso) ". "; }
+.pedido p { font-size: 17px; margin-top: 4px; max-width: 30ch; }
+.celular { margin-top: 22px; aspect-ratio: 352 / 612; border: 9px solid #1c0c00; border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; background: #f7f1ea; }
+.pedido li:nth-child(2) .celular { aspect-ratio: 352 / 556; }
+.pedido li:nth-child(3) .celular { aspect-ratio: 352 / 500; }
+
+/* Cierre */
+.herramientas { padding-block: clamp(64px, 9vw, 112px); }
+table { border-collapse: collapse; width: 100%; margin-top: 36px; }
+th, td { text-align: left; vertical-align: top; padding: 15px 24px 15px 0; border-bottom: 1px solid #dcd6ee; }
 thead th, thead td { border-bottom: 2px solid var(--tinta); }
-th { font-weight: 650; }
+th { font-weight: 700; }
+.cierre { margin-top: 48px; font-size: 19px; max-width: 56ch; }
 
-.cierre { padding-block: 0 clamp(64px, 9vw, 112px); }
-.cierre p { max-width: 52ch; margin-top: 14px; }
-
-@media (max-width: 820px) {
-  .pareja { grid-template-columns: 1fr; }
-  .orderflow .captura { order: 0; }
+@media (max-width: 900px) {
+  .intro, .escala .arriba { grid-template-columns: 1fr; }
+  .portada { min-height: 0; }
+  .saludo { width: auto; padding-top: 28px; }
+  .cuerpo { display: flex; flex-direction: column; }
+  .torre { position: static; order: 2; margin-top: 32px; max-width: 36ch; }
+  .puntos { position: static; order: 3; height: 230px; margin-top: 20px; }
+  .contratos .vistas { grid-template-columns: 1fr; }
+  .contratos .vistas, .axiom .vistas { order: 2; }
+  .contratos .pantalla img { aspect-ratio: 5 / 4; object-fit: cover; object-position: left top; }
+  .axiom .visor { grid-template-columns: 1fr; margin-right: 24px; gap: 16px; }
+  .axiom .pantalla { border-radius: 10px; }
+  .axiom .pantalla img { aspect-ratio: 5 / 4; object-fit: cover; object-position: right top; }
+  .axiom .vistas { margin-left: 0; }
+  .pasos { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 640px) {
-  table { min-width: 0; }
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .pasos { grid-template-columns: 1fr; }
+  .lectura { min-height: 6.4em; }
+  .pedido { grid-template-columns: repeat(3, 76%); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; }
+  .pedido li { scroll-snap-align: start; }
+  .pedido p { min-height: 4.7em; }
+  .pedido li:nth-child(n) .celular { aspect-ratio: 352 / 580; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  tbody, tr, tbody th, tbody td { display: block; }
-  tr { padding-block: 16px; border-bottom: 1px solid #d9d5e3; }
+  table, tbody, tr, tbody th, tbody td { display: block; }
+  tr { padding-block: 16px; border-bottom: 1px solid #dcd6ee; }
   tbody th, tbody td { padding: 0; border: 0; }
   tbody th { font-size: 19px; margin-bottom: 6px; }
   tbody td { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding-block: 3px; }
-  tbody td::before { content: attr(data-proyecto); color: #5d5574; }
+  tbody td::before { content: attr(data-proyecto); color: #5c5080; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -103,137 +153,260 @@ th { font-weight: 650; }
 </style>
 </head>
 <body>
-<header class="ancho cabecera">
-  <strong>Juan Villada</strong>
-  <nav aria-label="Principal">
-    <a href="#proyectos">Proyectos</a>
-    <a href="#herramientas">Herramientas</a>
-    <a href="https://github.com/papiwilo74">GitHub</a>
-  </nav>
+<header class="portada">
+  <div class="ancho cabecera">
+    <strong>Juan Villada</strong>
+    <nav aria-label="Principal">
+      <a href="#contratos">Contratos</a>
+      <a href="#axiom">Axiom</a>
+      <a href="#orderflow">OrderFlow</a>
+      <a href="https://github.com/papiwilo74">GitHub</a>
+    </nav>
+  </div>
+  <div class="ancho cuerpo">
+    <canvas class="puntos" id="puntos" role="img" aria-label="Gráfica de contratos públicos firmados por mes entre enero de 2025 y diciembre de 2026. Enero de 2026 sobresale con 487.402 contratos; en febrero bajan a 22.251."></canvas>
+    <div class="saludo">
+      <h1>Convierto datos desordenados en cifras confiables</h1>
+      <p>Soy Juan Villada y busco prácticas en ingeniería de datos. Aquí hay tres proyectos que puedes abrir y probar.</p>
+    </div>
+    <p class="torre"><strong>487.402 contratos</strong> firmó el Estado en enero de 2026, justo antes de que la ley electoral restringiera la contratación directa.</p>
+  </div>
+  <div class="ancho pie">
+    <span>Cada punto son <span id="porPunto">1.000</span> contratos públicos de Colombia</span>
+    <output id="mes">Enero de 2025 a diciembre de 2026</output>
+  </div>
 </header>
 
 <main>
-  <section class="ancho inicio">
-    <h1>Convierto datos desordenados en cifras confiables</h1>
-    <p>Soy Juan Villada y busco prácticas en ingeniería de datos. Estos son tres proyectos que puedes abrir y probar ahora mismo.</p>
-  </section>
-
-  <section class="banda contratos" id="proyectos">
+  <section class="proyecto contratos" id="contratos">
     <div class="ancho">
-      <h2>Contratación pública de Colombia</h2>
-      <p class="resumen">Un pipeline que cada día descarga, depura y publica más de 2 millones de contratos del Estado. Al sumar su valor por primera vez, el total no tenía sentido.</p>
+      <div class="intro">
+        <h2>Contratación pública de Colombia</h2>
+        <div>
+          <p>Un pipeline que cada día descarga, depura y publica más de 2 millones de contratos del Estado, para que cualquiera pueda ver quién contrata y cuánto.</p>
+          <div class="enlaces">
+            <a class="boton" href="https://papiwilo74.github.io/secop-pipeline/">Ver el tablero</a>
+            <a href="https://github.com/papiwilo74/secop-pipeline">Ver el código</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="visor">
+        <div class="vistas" role="tablist" aria-label="Vistas del tablero">
+          <button role="tab" id="c1" aria-controls="pc" aria-selected="true"><strong>Mes a mes</strong>Cuánto se firma y por qué vía</button>
+          <button role="tab" id="c2" aria-controls="pc" aria-selected="false" tabindex="-1"><strong>Quién contrata</strong>Entidades y departamentos</button>
+          <button role="tab" id="c3" aria-controls="pc" aria-selected="false" tabindex="-1"><strong>Errores a la vista</strong>Contratos con valores no creíbles</button>
+        </div>
+        <div class="pantalla" role="tabpanel" id="pc" aria-labelledby="c1">
+          <img src="img/contratos-mes.webp" width="1714" height="938" alt="Tablero con el valor total firmado y una gráfica de contratos por mes">
+          <img src="img/contratos-entidades.webp" width="1714" height="938" alt="Barras con las entidades y los departamentos que más contratan" loading="lazy" hidden>
+          <img src="img/contratos-errores.webp" width="1714" height="938" alt="Tabla con los contratos apartados y el motivo de cada uno" loading="lazy" hidden>
+        </div>
+      </div>
 
       <div class="escala" id="escala">
-        <p class="total"><span id="cifra">$2.352</span> billones</p>
-        <p class="lectura" id="lectura" aria-live="polite">Es lo que da sumar la tabla oficial tal como viene. Solo 17 contratos mal digitados pesan más que los otros dos millones.</p>
+        <div class="arriba">
+          <p class="total"><span id="cifra">$2.352</span> billones</p>
+          <p class="lectura" id="lectura" aria-live="polite">Es lo que da sumar la tabla oficial tal como viene. Solo 17 contratos mal digitados pesan más que los otros dos millones.</p>
+        </div>
         <div class="barra" aria-hidden="true"><div class="malos"></div><div class="buenos"></div></div>
-        <ul class="clave">
-          <li><i style="background:var(--error)"></i>17 contratos con valores no creíbles</li>
-          <li><i style="background:var(--lila)"></i>2.066.327 contratos restantes</li>
-        </ul>
-        <button class="boton" id="alternar" type="button">Quitar los 17 contratos</button>
-      </div>
-
-      <div class="logros">
-        <div>
-          <h3>Descarga solo lo que cambió</h3>
-          <p>La fuente no indica qué filas se modificaron. El pipeline compara un resumen de cada mes y evita bajar todo de nuevo.</p>
-        </div>
-        <div>
-          <h3>Ningún error se borra en silencio</h3>
-          <p>Los contratos dudosos quedan aparte, con el motivo. En cada ejecución, 38 pruebas revisan los datos.</p>
-        </div>
-        <div>
-          <h3>Los datos personales no entran</h3>
-          <p>La fuente publica cédulas y cuentas bancarias. El pipeline nunca las pide.</p>
+        <div class="abajo">
+          <ul class="clave">
+            <li><i style="background:var(--naranja)"></i>17 contratos con valores no creíbles</li>
+            <li><i style="background:var(--lila)"></i>2.066.327 contratos restantes</li>
+          </ul>
+          <button class="boton" id="alternar" type="button">Quitar los 17 contratos</button>
         </div>
       </div>
 
-      <div class="enlaces">
-        <a class="boton" href="https://papiwilo74.github.io/secop-pipeline/">Ver el tablero</a>
-        <a href="https://github.com/papiwilo74/secop-pipeline">Ver el código</a>
-      </div>
-      <p class="aviso">Cifras del 30 de diciembre de 2026, contratos firmados desde enero de 2025. El tablero muestra las más recientes.</p>
+      <ol class="pasos">
+        <li><h3>Descarga</h3><p>Trae solo los meses que cambiaron. Nunca pide las cédulas ni las cuentas bancarias que la fuente publica.</p></li>
+        <li><h3>Separa</h3><p>Aparta los contratos dudosos y anota el motivo. No borra ninguno en silencio.</p></li>
+        <li><h3>Comprueba</h3><p>Revisa los datos con 38 pruebas automáticas en cada ejecución.</p></li>
+        <li><h3>Publica</h3><p>Actualiza el tablero todas las mañanas, sin que nadie lo ejecute a mano.</p></li>
+      </ol>
+      <p class="nota">Cifras del 30 de diciembre de 2026, contratos firmados desde enero de 2025. El tablero muestra las más recientes.</p>
     </div>
   </section>
 
-  <section class="banda axiom">
-    <div class="ancho pareja">
+  <section class="proyecto axiom" id="axiom">
+    <div class="ancho intro">
+      <h2>Axiom, análisis y trading automático</h2>
       <div>
-        <h2>Axiom, análisis y trading automático</h2>
-        <p class="resumen">Analiza acciones y criptomonedas, propone operaciones y las ejecuta con dinero simulado para poder probar estrategias sin arriesgar plata.</p>
-        <ul>
-          <li>Combina indicadores técnicos y modelos de machine learning en una sola señal.</li>
-          <li>Permite probar una estrategia con datos históricos y ver cómo habría funcionado.</li>
-          <li>Limita el riesgo: bloquea compras muy parecidas a lo que ya tiene y deja de comprar si pierde demasiado.</li>
-        </ul>
+        <p>Analiza acciones y criptomonedas, propone operaciones y las ejecuta con dinero simulado, para probar estrategias sin arriesgar plata.</p>
         <div class="enlaces">
           <a class="boton" href="https://investpro-three-psi.vercel.app">Abrir Axiom</a>
           <a href="https://github.com/papiwilo74/investpro">Ver el código</a>
         </div>
       </div>
-      <a class="captura" href="https://investpro-three-psi.vercel.app"><img src="img/axiom.jpg" width="808" height="505" loading="lazy" alt="Panel de Axiom con el análisis de la acción de Apple"></a>
     </div>
-  </section>
-
-  <section class="banda orderflow">
-    <div class="ancho pareja">
-      <div>
-        <h2>OrderFlow, pedidos en línea para restaurantes</h2>
-        <p class="resumen">Le da a cada restaurante su propia página de pedidos, para que venda sin pagar comisión a las apps de domicilios.</p>
-        <ul>
-          <li>El cliente pide sin crear cuenta y la cocina recibe el pedido al instante.</li>
-          <li>Acepta efectivo, Nequi y tarjeta.</li>
-          <li>Una sola plataforma atiende a varios restaurantes, cada uno con su marca y sus datos.</li>
-        </ul>
-        <div class="enlaces">
-          <a class="boton" href="https://mvp-saas-prototipo.vercel.app/?restaurant=demo-burger">Abrir el restaurante de prueba</a>
-          <a href="https://github.com/papiwilo74/mvp-Saas-prototipo">Ver el código</a>
-        </div>
-        <p class="aviso">Usa un servidor gratuito que se duerme. Si está inactivo, la primera carga puede tardar cerca de un minuto.</p>
+    <div class="visor">
+      <div class="vistas" role="tablist" aria-label="Vistas de Axiom" aria-orientation="vertical">
+        <button role="tab" id="a1" aria-controls="pa" aria-selected="true"><strong>Lee el mercado</strong>Precio, promedios y bandas de cada acción en una sola gráfica.</button>
+        <button role="tab" id="a2" aria-controls="pa" aria-selected="false" tabindex="-1"><strong>Da una recomendación</strong>Junta indicadores técnicos y modelos de machine learning en una señal.</button>
+        <button role="tab" id="a3" aria-controls="pa" aria-selected="false" tabindex="-1"><strong>La pone a prueba</strong>Simula la estrategia con datos históricos, comisiones incluidas.</button>
       </div>
-      <a class="captura" href="https://mvp-saas-prototipo.vercel.app/?restaurant=demo-burger"><img src="img/orderflow.jpg" width="808" height="505" loading="lazy" alt="Página de pedidos de un restaurante de prueba en OrderFlow"></a>
+      <div class="pantalla" role="tabpanel" id="pa" aria-labelledby="a1">
+        <img src="img/axiom-grafico.webp" width="1800" height="1125" alt="Gráfica de velas de la acción de Apple con promedios móviles" loading="lazy">
+        <img src="img/axiom-asesor.webp" width="1800" height="1125" alt="Recomendación de esperar para la acción de Apple, con sus indicadores" loading="lazy" hidden>
+        <img src="img/axiom-backtest.webp" width="1800" height="1125" alt="Resultado de simular la estrategia durante un año, con la curva de capital" loading="lazy" hidden>
+      </div>
     </div>
   </section>
 
-  <section class="ancho banda" id="herramientas">
+  <section class="proyecto orderflow" id="orderflow">
+    <div class="ancho">
+      <div class="intro">
+        <h2>OrderFlow, pedidos en línea para restaurantes</h2>
+        <div>
+          <p>Le da a cada restaurante su propia página de pedidos, con su marca, para que venda sin pagar comisión a las apps de domicilios.</p>
+          <div class="enlaces">
+            <a class="boton" href="https://mvp-saas-prototipo.vercel.app/?restaurant=demo-burger">Abrir el restaurante de prueba</a>
+            <a href="https://github.com/papiwilo74/mvp-Saas-prototipo">Ver el código</a>
+          </div>
+          <p class="nota">La primera carga puede tardar cerca de un minuto, porque el servidor gratuito se duerme.</p>
+        </div>
+      </div>
+      <ol class="pedido" tabindex="0" aria-label="Pasos de un pedido">
+        <li><h3>Elige</h3><p>El cliente abre el menú desde un enlace o un código QR.</p><div class="celular"><img src="img/orderflow-menu.webp" width="702" height="1519" alt="Menú del restaurante con una hamburguesa y su precio" loading="lazy"></div></li>
+        <li><h3>Pide</h3><p>Arma su pedido y lo confirma sin crear una cuenta.</p><div class="celular"><img src="img/orderflow-carrito.webp" width="702" height="1519" alt="Carrito con dos productos y sus cantidades" loading="lazy"></div></li>
+        <li><h3>Paga</h3><p>Usa efectivo, Nequi o tarjeta, y la cocina recibe el pedido al instante.</p><div class="celular"><img src="img/orderflow-pago.webp" width="702" height="1519" alt="Opciones de pago: efectivo, Nequi y tarjeta" loading="lazy"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ancho herramientas" id="herramientas">
     <h2>Qué usé en cada uno</h2>
-    <div class="tabla" tabindex="0" role="region" aria-label="Herramientas por proyecto">
-      <table>
-        <thead><tr><td></td><th scope="col">Contratación pública</th><th scope="col">Axiom</th><th scope="col">OrderFlow</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Lenguajes</th><td data-proyecto="Contratación pública">Python, SQL</td><td data-proyecto="Axiom">Python, TypeScript</td><td data-proyecto="OrderFlow">JavaScript</td></tr>
-          <tr><th scope="row">Datos</th><td data-proyecto="Contratación pública">DuckDB, dbt, Parquet</td><td data-proyecto="Axiom">pandas, XGBoost, SQLite</td><td data-proyecto="OrderFlow">PostgreSQL, Prisma, Redis</td></tr>
-          <tr><th scope="row">Aplicación</th><td data-proyecto="Contratación pública">Dagster, tablero web</td><td data-proyecto="Axiom">FastAPI, React</td><td data-proyecto="OrderFlow">Express, React, Socket.IO</td></tr>
-          <tr><th scope="row">Pruebas automáticas</th><td data-proyecto="Contratación pública">18 de código y 38 de datos</td><td data-proyecto="Axiom">778</td><td data-proyecto="OrderFlow">214</td></tr>
-          <tr><th scope="row">En línea con</th><td data-proyecto="Contratación pública">GitHub Actions y Pages</td><td data-proyecto="Axiom">Vercel y Render</td><td data-proyecto="OrderFlow">Vercel y Render</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="ancho cierre" id="contacto">
-    <h2>Todo el código es público</h2>
-    <p>Puedes revisar cómo está hecho cada proyecto en <a href="https://github.com/papiwilo74">mi perfil de GitHub</a>.</p>
+    <table>
+      <thead><tr><td></td><th scope="col">Contratación pública</th><th scope="col">Axiom</th><th scope="col">OrderFlow</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lenguajes</th><td data-proyecto="Contratación pública">Python, SQL</td><td data-proyecto="Axiom">Python, TypeScript</td><td data-proyecto="OrderFlow">JavaScript</td></tr>
+        <tr><th scope="row">Datos</th><td data-proyecto="Contratación pública">DuckDB, dbt, Parquet</td><td data-proyecto="Axiom">pandas, XGBoost, SQLite</td><td data-proyecto="OrderFlow">PostgreSQL, Prisma, Redis</td></tr>
+        <tr><th scope="row">Aplicación</th><td data-proyecto="Contratación pública">Dagster, tablero web</td><td data-proyecto="Axiom">FastAPI, React</td><td data-proyecto="OrderFlow">Express, React, Socket.IO</td></tr>
+        <tr><th scope="row">Pruebas automáticas</th><td data-proyecto="Contratación pública">18 de código y 38 de datos</td><td data-proyecto="Axiom">778</td><td data-proyecto="OrderFlow">214</td></tr>
+        <tr><th scope="row">En línea con</th><td data-proyecto="Contratación pública">GitHub Actions y Pages</td><td data-proyecto="Axiom">Vercel y Render</td><td data-proyecto="OrderFlow">Vercel y Render</td></tr>
+      </tbody>
+    </table>
+    <p class="cierre">Todo el código es público. Puedes revisar cómo está hecho cada proyecto en <a href="https://github.com/papiwilo74">mi perfil de GitHub</a>.</p>
   </section>
 </main>
 
 <script>
+const numero = new Intl.NumberFormat("es-CO", { useGrouping: "always" });
+const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* Portada: contratos firmados por mes, de enero de 2025 a diciembre de 2026 */
+const CONTRATOS = [144965,159750,94592,66634,62442,51287,77775,68610,83698,83540,74458,49245,487402,22251,17154,16137,15331,21198,103921,98081,88818,80501,63011,35526];
+const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const PICO = CONTRATOS.indexOf(Math.max(...CONTRATOS));
+const lienzo = document.getElementById("puntos"), pincel = lienzo.getContext("2d");
+const textoMes = document.getElementById("mes"), textoInicial = textoMes.textContent;
+let puntos = [], ancho = 0, alto = 0, lado = 4, elegido = -1, comienzo = null;
+
+function preparar() {
+  ancho = lienzo.clientWidth; alto = lienzo.clientHeight;
+  const escala = Math.min(devicePixelRatio || 1, 2);
+  lienzo.width = ancho * escala; lienzo.height = alto * escala;
+  pincel.setTransform(escala, 0, 0, escala, 0, 0);
+  const angosto = ancho < 700, porPunto = angosto ? 5000 : 1000;
+  document.getElementById("porPunto").textContent = numero.format(porPunto);
+  const columna = ancho / CONTRATOS.length;
+  const total = Math.round(CONTRATOS[PICO] / porPunto);
+  /* El mayor número de puntos por fila que llena el alto sin salirse */
+  let porFila = 2, paso = 0;
+  for (let n = 2; n <= 12; n++) {
+    const p = Math.min((columna * .84) / n, alto * .97 / Math.ceil(total / n));
+    if (p > paso) { paso = p; porFila = n; }
+  }
+  lado = paso * .74;
+  puntos = [];
+  CONTRATOS.forEach((cantidad, m) => {
+    const izquierda = m * columna + (columna - porFila * paso) / 2;
+    for (let i = 0; i < Math.round(cantidad / porPunto); i++) {
+      puntos.push({
+        m, x: izquierda + (i % porFila) * paso, y: alto - (Math.floor(i / porFila) + 1) * paso,
+        x0: Math.random() * ancho, y0: Math.random() * alto, espera: Math.random() * 500 + m * 18
+      });
+    }
+  });
+}
+
+function dibujar(avance) {
+  pincel.clearRect(0, 0, ancho, alto);
+  for (const p of puntos) {
+    const t = Math.min(1, Math.max(0, (avance - p.espera) / 1300));
+    const e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+    pincel.fillStyle = p.m === elegido ? "#fff" : p.m === PICO ? "#ff9340" : "#c9b8ff";
+    pincel.globalAlpha = .35 + .65 * e;
+    pincel.fillRect(p.x0 + (p.x - p.x0) * e, p.y0 + (p.y - p.y0) * e, lado, lado);
+  }
+  pincel.globalAlpha = 1;
+}
+
+const FIN = 2300;
+function animar(ahora) {
+  comienzo ??= ahora;
+  const avance = ahora - comienzo;
+  dibujar(avance);
+  if (avance < FIN) requestAnimationFrame(animar);
+}
+
+function senalar(evento) {
+  const m = evento ? Math.floor((evento.clientX - lienzo.getBoundingClientRect().left) / (ancho / CONTRATOS.length)) : -1;
+  if (m === elegido) return;
+  elegido = m >= 0 && m < CONTRATOS.length ? m : -1;
+  textoMes.textContent = elegido < 0 ? textoInicial
+    : `${MESES[elegido % 12]} de ${elegido < 12 ? 2025 : 2026}: ${numero.format(CONTRATOS[elegido])} contratos`;
+  if (comienzo === null || performance.now() - comienzo > FIN) dibujar(Infinity);
+}
+lienzo.addEventListener("pointermove", senalar);
+lienzo.addEventListener("pointerdown", senalar);
+lienzo.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") senalar(null); });
+
+preparar();
+if (sinMovimiento.matches) dibujar(Infinity); else { dibujar(0); requestAnimationFrame(animar); }
+new ResizeObserver(() => {
+  if (lienzo.clientWidth === ancho && lienzo.clientHeight === alto) return;
+  preparar();
+  if (sinMovimiento.matches || comienzo === null || performance.now() - comienzo > FIN) dibujar(Infinity);
+}).observe(lienzo);
+
+/* Vistas de cada proyecto */
+document.querySelectorAll(".visor").forEach((visor) => {
+  const botones = [...visor.querySelectorAll("[role=tab]")], fotos = [...visor.querySelectorAll("img")];
+  const panel = visor.querySelector("[role=tabpanel]");
+  const mostrar = (n) => {
+    botones.forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; });
+    fotos.forEach((f, i) => { f.hidden = i !== n; });
+    panel.setAttribute("aria-labelledby", botones[n].id);
+  };
+  botones.forEach((b, i) => {
+    b.addEventListener("click", () => mostrar(i));
+    b.addEventListener("keydown", (e) => {
+      const salto = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!salto) return;
+      e.preventDefault();
+      const n = (i + salto + botones.length) % botones.length;
+      mostrar(n); botones[n].focus();
+    });
+  });
+});
+addEventListener("load", () => document.querySelectorAll(".visor img[hidden]").forEach((f) => { f.loading = "eager"; }));
+
+/* Los 17 contratos */
 const ORIGINAL = 2352, DEPURADO = 326;
 const escala = document.getElementById("escala"), cifra = document.getElementById("cifra");
 const lectura = document.getElementById("lectura"), boton = document.getElementById("alternar");
 const textoOriginal = lectura.textContent;
-const formato = new Intl.NumberFormat("es-CO", { useGrouping: "always" });
-const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
 let actual = ORIGINAL, cuadro;
 
 function contarHasta(meta) {
   cancelAnimationFrame(cuadro);
   const desde = actual, inicio = performance.now();
   const paso = (ahora) => {
-    const t = sinMovimiento.matches ? 1 : Math.min(1, (ahora - inicio) / 900);
+    const t = sinMovimiento.matches ? 1 : Math.min(1, Math.max(0, (ahora - inicio) / 900));
     actual = Math.round(desde + (meta - desde) * (1 - (1 - t) ** 3));
-    cifra.textContent = "$" + formato.format(actual);
+    cifra.textContent = "$" + numero.format(actual);
     if (t < 1) cuadro = requestAnimationFrame(paso);
   };
   cuadro = requestAnimationFrame(paso);
